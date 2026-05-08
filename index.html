@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>AI学习助手 - 让学习更高效</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css?v=20260509">
+</head>
+<body>
+    <div class="app-container" id="appContainer">
+        <aside class="sidebar">
+            <div class="logo-section">
+                <div class="logo-icon">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>AI学习助手</h1>
+                    <p>让学习更高效</p>
+                </div>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-page="home">
+                    <i class="fas fa-home"></i>
+                    <span>首页</span>
+                </a>
+                <a href="#" class="nav-item" data-page="materials">
+                    <i class="fas fa-folder-open"></i>
+                    <span>资料整理</span>
+                </a>
+                <a href="#" class="nav-item" data-page="qa">
+                    <i class="fas fa-comments"></i>
+                    <span>AI答疑</span>
+                </a>
+                <a href="#" class="nav-item" data-page="mistakes">
+                    <i class="fas fa-book-open"></i>
+                    <span>错题分析</span>
+                </a>
+                <a href="#" class="nav-item" data-page="plan">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>学习计划</span>
+                </a>
+                <a href="#" class="nav-item" data-page="prediction">
+                    <i class="fas fa-bullseye"></i>
+                    <span>考点预测</span>
+                </a>
+                <a href="#" class="nav-item" data-page="courses">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>我的课程</span>
+                </a>
+                <a href="#" class="nav-item" data-page="favorites">
+                    <i class="fas fa-star"></i>
+                    <span>收藏夹</span>
+                </a>
+                <a href="#" class="nav-item" data-page="history">
+                    <i class="fas fa-history"></i>
+                    <span>历史记录</span>
+                </a>
+                <a href="#" class="nav-item" data-page="settings">
+                    <i class="fas fa-cog"></i>
+                    <span>设置</span>
+                </a>
+            </nav>
+            
+            <div class="member-section">
+                <div class="member-icon">
+                    <i class="fas fa-unlock-alt"></i>
+                </div>
+                <div class="member-text">
+                    <p>开通会员</p>
+                    <p>解锁更多学习功能</p>
+                </div>
+                <button class="member-btn">立即开通</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-header">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="搜索课程、资料或问题...">
+                </div>
+                <div class="header-right">
+                    <button class="notification-btn">
+                        <i class="fas fa-bell"></i>
+                    </button>
+                    <div class="user-info" id="userInfo">
+                        <button class="login-btn-header" id="loginBtn" onclick="showLoginModal()">
+                            <i class="fas fa-user"></i> 登录
+                        </button>
+                        <div class="user-logged-in" id="userLoggedIn" style="display: none;">
+                            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=1" alt="用户头像" class="avatar">
+                            <span class="username" id="displayUsername">同学你好!</span>
+                            <i class="fas fa-chevron-down"></i>
+                            <div class="user-dropdown" id="userDropdown">
+                                <a href="#" onclick="showVipModal()"><i class="fas fa-crown"></i> 开通会员</a>
+                                <a href="#" onclick="showUserProfile()"><i class="fas fa-user"></i> 个人资料</a>
+                                <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> 退出登录</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-wrapper">
+                <div class="page-container active" data-page="home">
+                    <section class="hero-section">
+                        <div class="hero-content">
+                            <h2>你的专属AI学习助手 <span style="font-size:12px;opacity:0.5;">v2</span></h2>
+                            <p>智能整理资料，高效答疑解惑，个性化提升学习效率</p>
+                            <button class="hero-btn">
+                                开始学习
+                                <i class="fas fa-arrow-right"></i>
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                        <div class="hero-illustration">
+                            <img src="https://neeko-copilot.bytedance.net/api/text_to_image?prompt=cute%20friendly%20AI%20robot%20assistant%20with%20glowing%20screen%20holographic%20interface%20soft%20blue%20purple%20gradient%20background%20modern%20minimal%20style&image_size=square" alt="AI助手">
+                        </div>
+                    </section>
+
+                    <section class="features-section">
+                        <div class="feature-card">
+                            <div class="feature-icon blue">
+                                <i class="fas fa-folder-open"></i>
+                            </div>
+                            <h3>资料整理</h3>
+                            <p>自动总结课件生成知识要点</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon blue">
+                                <i class="fas fa-comments"></i>
+                            </div>
+                            <h3>AI答疑</h3>
+                            <p>随时提问智能解答</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon green">
+                                <i class="fas fa-book-open"></i>
+                            </div>
+                            <h3>错题分析</h3>
+                            <p>错题自动归类分析薄弱点</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon purple">
+                                <i class="fas fa-calendar-alt"></i>
+                            </div>
+                            <h3>学习计划</h3>
+                            <p>制定学习计划合理安排时间</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon orange">
+                                <i class="fas fa-bullseye"></i>
+                            </div>
+                            <h3>考点预测</h3>
+                            <p>预定考试重点提高复习效率</p>
+                        </div>
+                    </section>
+
+                    <section class="courses-section">
+                        <div class="section-header">
+                            <h2>我的课程</h2>
+                            <a href="#" class="view-all">查看全部 ></a>
+                        </div>
+                        <div class="courses-grid">
+                            <div class="course-card">
+                                <div class="course-icon blue">
+                                    <i class="fas fa-calculator"></i>
+                                </div>
+                                <h3>高等数学</h3>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 68%"></div>
+                                </div>
+                                <p class="progress-text">学习进度: 68%</p>
+                                <p class="last-study">上次学习: 今天 14:30</p>
+                            </div>
+                            <div class="course-card">
+                                <div class="course-icon green">
+                                    <i class="fas fa-atom"></i>
+                                </div>
+                                <h3>大学物理</h3>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 45%"></div>
+                                </div>
+                                <p class="progress-text">学习进度: 45%</p>
+                                <p class="last-study">上次学习: 昨天 19:20</p>
+                            </div>
+                            <div class="course-card">
+                                <div class="course-icon purple">
+                                    <i class="fas fa-braille"></i>
+                                </div>
+                                <h3>数据结构</h3>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 80%"></div>
+                                </div>
+                                <p class="progress-text">学习进度: 80%</p>
+                                <p class="last-study">上次学习: 今天 10:15</p>
+                            </div>
+                            <div class="course-card">
+                                <div class="course-icon orange">
+                                    <i class="fas fa-box"></i>
+                                </div>
+                                <h3>线性代数</h3>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 30%"></div>
+                                </div>
+                                <p class="progress-text">学习进度: 30%</p>
+                                <p class="last-study">上次学习: 前天 21:45</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="recent-section">
+                        <div class="section-header">
+                            <h2>最近学习资料</h2>
+                        </div>
+                        <div class="recent-files">
+                            <div class="file-item">
+                                <div class="file-icon">
+                                    <i class="fas fa-file-pdf"></i>
+                                </div>
+                                <div class="file-info">
+                                    <p class="file-name">高数重点公式汇总.pdf</p>
+                                    <p class="file-meta">PDF · 2.4MB · 今天 14:25</p>
+                                </div>
+                                <div class="file-actions">
+                                    <button class="action-btn"><i class="fas fa-eye"></i></button>
+                                    <button class="action-btn"><i class="fas fa-download"></i></button>
+                                    <button class="action-btn"><i class="fas fa-ellipsis-h"></i></button>
+                                </div>
+                            </div>
+                            <div class="file-item">
+                                <div class="file-icon">
+                                    <i class="fas fa-file-pdf"></i>
+                                </div>
+                                <div class="file-info">
+                                    <p class="file-name">物理力学公式大全.pdf</p>
+                                    <p class="file-meta">PDF · 3.1MB · 昨天 19:20</p>
+                                </div>
+                                <div class="file-actions">
+                                    <button class="action-btn"><i class="fas fa-eye"></i></button>
+                                    <button class="action-btn"><i class="fas fa-download"></i></button>
+                                    <button class="action-btn"><i class="fas fa-ellipsis-h"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="page-container" data-page="materials">
+                    <div class="page-header">
+                        <h2>资料整理</h2>
+                        <button class="primary-btn"><i class="fas fa-upload"></i> 上传资料</button>
+                    </div>
+                    <div class="materials-grid">
+                        <div class="material-card">
+                            <div class="material-icon pdf">
+                                <i class="fas fa-file-pdf"></i>
+                            </div>
+                            <div class="material-info">
+                                <h4>高等数学上册重点笔记</h4>
+                                <p>PDF · 2.4MB · 2024-01-15</p>
+                            </div>
+                            <div class="material-actions">
+                                <button class="action-btn"><i class="fas fa-eye"></i></button>
+                                <button class="action-btn"><i class="fas fa-download"></i></button>
+                                <button class="action-btn"><i class="fas fa-star"></i></button>
+                            </div>
+                        </div>
+                        <div class="material-card">
+                            <div class="material-icon doc">
+                                <i class="fas fa-file-word"></i>
+                            </div>
+                            <div class="material-info">
+                                <h4>大学物理公式推导</h4>
+                                <p>DOC · 1.8MB · 2024-01-14</p>
+                            </div>
+                            <div class="material-actions">
+                                <button class="action-btn"><i class="fas fa-eye"></i></button>
+                                <button class="action-btn"><i class="fas fa-download"></i></button>
+                                <button class="action-btn"><i class="fas fa-star"></i></button>
+                            </div>
+                        </div>
+                        <div class="material-card">
+                            <div class="material-icon ppt">
+                                <i class="fas fa-file-powerpoint"></i>
+                            </div>
+                            <div class="material-info">
+                                <h4>线性代数课件</h4>
+                                <p>PPT · 5.2MB · 2024-01-13</p>
+                            </div>
+                            <div class="material-actions">
+                                <button class="action-btn"><i class="fas fa-eye"></i></button>
+                                <button class="action-btn"><i class="fas fa-download"></i></button>
+                                <button class="action-btn"><i class="fas fa-star"></i></button>
+                            </div>
+                        </div>
+                        <div class="material-card">
+                            <div class="material-icon pdf">
+                                <i class="fas fa-file-pdf"></i>
+                            </div>
+                            <div class="material-info">
+                                <h4>数据结构知识点总结</h4>
+                                <p>PDF · 3.6MB · 2024-01-12</p>
+                            </div>
+                            <div class="material-actions">
+                                <button class="action-btn"><i class="fas fa-eye"></i></button>
+                                <button class="action-btn"><i class="fas fa-download"></i></button>
+                                <button class="action-btn"><i class="fas fa-star"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="page-container" data-page="qa">
+                    <div class="page-header">
+                        <h2>AI答疑 <span class="model-badge">DeepSeek v4</span></h2>
+                    </div>
+                    <div class="qa-container">
+                        <div class="qa-chat">
+                            <div class="qa-messages" id="qaMessages">
+                                <div class="bot-message">
+                                    <div class="bot-avatar">
+                                        <i class="fas fa-robot"></i>
+                                    </div>
+                                    <p>你好! 我是你的AI学习助手，有什么问题可以随时问我哦~</p>
+                                </div>
+                            </div>
+                            <div class="qa-tags">
+                                <button class="tag">什么是导数的几何意义?</button>
+                                <button class="tag">如何理解线性空间的概念?</button>
+                                <button class="tag">求积分 ∫x²dx 的步骤是什么?</button>
+                            </div>
+                            <div class="qa-input">
+                                <input type="text" id="qaInput" placeholder="输入你的问题...">
+                                <button class="image-upload-btn" id="imageUploadBtn">
+                                    <i class="fas fa-image"></i>
+                                </button>
+                                <input type="file" id="imageFile" accept="image/*" style="display: none;">
+                                <button class="send-btn" id="qaSendBtn">
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </div>
+                            <div class="image-preview-container" id="imagePreviewContainer" style="display: none;">
+                                <img id="previewImage" src="" alt="预览图片">
+                                <button class="remove-image-btn" id="removeImageBtn">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="page-container" data-page="mistakes">
+                    <div class="page-header">
+                        <h2>错题分析</h2>
+                        <button class="primary-btn"><i class="fas fa-plus"></i> 添加错题</button>
+                    </div>
+                    <div class="mistakes-stats">
+                        <div class="stat-card">
+                            <p class="stat-value">23</p>
+                            <p class="stat-label">错题总数</p>
+                        </div>
+                        <div class="stat-card">
+                            <p class="stat-value green">15</p>
+                            <p class="stat-label">已掌握</p>
+                        </div>
+                        <div class="stat-card">
+                            <p class="stat-value orange">8</p>
+                            <p class="stat-label">待巩固</p>
+                        </div>
+                    </div>
+                    <div class="mistakes-list">
+                        <div class="mistake-item">
+                            <div class="mistake-subject math">
+                                <i class="fas fa-calculator"></i>
+                            </div>
+                            <div class="mistake-content">
+                                <h4>高等数学 - 极限计算</h4>
+                                <p>题目: 求 lim(x→0) sin(x)/x 的值</p>
+                                <p class="mistake-answer">你的答案: 0 | 正确答案: 1</p>
+                            </div>
+                            <div class="mistake-status">
+                                <span class="status-tag orange">待巩固</span>
+                                <button class="action-btn"><i class="fas fa-redo"></i></button>
+                            </div>
+                        </div>
+                        <div class="mistake-item">
+                            <div class="mistake-subject physics">
+                                <i class="fas fa-atom"></i>
+                            </div>
+                            <div class="mistake-content">
+                                <h4>大学物理 - 力学</h4>
+                                <p>题目: 质量为m的物体在水平面上的加速度</p>
+                                <p class="mistake-answer">你的答案: F/m | 正确答案: F/m</p>
+                            </div>
+                            <div class="mistake-status">
+                                <span class="status-tag green">已掌握</span>
+                                <button class="action-btn"><i class="fas fa-redo"></i></button>
+                            </div>
+                        </div>
+                        <div class="mistake-item">
+                            <div class="mistake-subject cs">
+                                <i class="fas fa-laptop-code"></i>
+                            </div>
+                            <div class="mistake-content">
+                                <h4>数据结构 - 二叉树</h4>
+                                <p>题目: 前序遍历二叉树的顺序</p>
+                                <p class="mistake-answer">你的答案: 中左右 | 正确答案: 根左右</p>
+                            </div>
+                            <div class="mistake-status">
+                                <span class="status-tag orange">待巩固</span>
+                                <button class="action-btn"><i class="fas fa-redo"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="page-container" data-page="plan">
+                    <div class="page-header">
+                        <h2>学习计划</h2>
+                        <button class="primary-btn" onclick="showAddPlanModal()"><i class="fas fa-plus"></i> 新建计划</button>
+                    </div>
+                    <div class="plan-content">
+                        <div class="plan-calendar">
+                            <div class="calendar-header">
+                                <button class="calendar-nav" onclick="prevMonth()"><i class="fas fa-chevron-left"></i></button>
+                                <span class="current-month" id="currentMonth"></span>
+                                <button class="calendar-nav" onclick="nextMonth()"><i class="fas fa-chevron-right"></i></button>
+                            </div>
+                            <div class="calendar-grid" id="calendarGrid">
+                                <div class="calendar-day header">周一</div>
+                                <div class="calendar-day header">周二</div>
+                                <div class="calendar-day header">周三</div>
+                                <div class="calendar-day header">周四</div>
+                                <div class="calendar-day header">周五</div>
+                                <div class="calendar-day header">周六</div>
+                                <div class="calendar-day header">周日</div>
+                            </div>
+                        </div>
+                        <div class="plan-list-section">
+                            <h3 id="planListTitle">今日计划</h3>
+                            <div class="plan-tasks" id="planTasksList"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-overlay" id="planModal">
+                    <div class="plan-modal-container">
+                        <div class="modal-header">
+                            <h3 id="planModalTitle">新建计划</h3>
+                            <button class="modal-close" onclick="closePlanModal()">&times;</button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="form-group">
+                                <label>计划日期</label>
+                                <input type="date" id="planDate">
+                            </div>
+                            <div class="form-group">
+                                <label>科目</label>
+                                <select id="planSubject">
+                                    <option value="高等数学">高等数学</option>
+                                    <option value="大学物理">大学物理</option>
+                                    <option value="数据结构">数据结构</option>
+                                    <option value="线性代数">线性代数</option>
+                                    <option value="英语">英语</option>
+                                    <option value="其他">其他</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>计划内容</label>
+                                <input type="text" id="planContent" placeholder="输入学习计划...">
+                            </div>
+                            <div class="form-group">
+                                <label>时间段</label>
+                                <input type="time" id="planStartTime" placeholder="开始时间">
+                                <span class="time-separator">至</span>
+                                <input type="time" id="planEndTime" placeholder="结束时间">
+                            </div>
+                            <div class="modal-buttons">
+                                <button class="cancel-btn" onclick="closePlanModal()">取消</button>
+                                <button class="save-btn" id="savePlanBtn" onclick="savePlan()">保存</button>
+                                <button class="delete-btn" id="deletePlanBtn" onclick="deletePlan()" style="display: none;">删除</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="page-container" data-page="prediction">
+                    <div class="page-header">
+                        <h2>考点预测</h2>
+                    </div>
+                    <div class="prediction-cards">
+                        <div class="prediction-card">
+                            <div class="prediction-subject">
+                                <i class="fas fa-calculator"></i>
+                                <span>高等数学</span>
+                            </div>
+                            <h4>预测考点</h4>
+                            <ul class="prediction-list">
+                                <li><i class="fas fa-check-circle"></i> 极限计算 (洛必达法则)</li>
+                                <li><i class="fas fa-check-circle"></i> 导数应用 (极值问题)</li>
+                                <li><i class="fas fa-check-circle"></i> 积分计算 (分部积分)</li>
+                                <li><i class="fas fa-check-circle"></i> 级数收敛性判断</li>
+                            </ul>
+                            <div class="prediction-confidence">
+                                <span>预测准确率</span>
+                                <div class="confidence-bar">
+                                    <div class="confidence-fill" style="width: 85%"></div>
+                                </div>
+                                <span class="confidence-value">85%</span>
+                            </div>
+                        </div>
+                        <div class="prediction-card">
+                            <div class="prediction-subject">
+                                <i class="fas fa-atom"></i>
+                                <span>大学物理</span>
+                            </div>
+                            <h4>预测考点</h4>
+                            <ul class="prediction-list">
+                                <li><i class="fas fa-check-circle"></i> 牛顿运动定律应用</li>
+                                <li><i class="fas fa-check-circle"></i> 能量守恒定律</li>
+                                <li><i class="fas fa-check-circle"></i> 电磁场基本概念</li>
+                            </ul>
+                            <div class="prediction-confidence">
+                                <span>预测准确率</span>
+                                <div class="confidence-bar">
+                                    <div class="confidence-fill" style="width: 78%"></div>
+                                </div>
+                                <span class="confidence-value">78%</span>
+                            </div>
+                        </div>
+                        <div class="prediction-card">
+                            <div class="prediction-subject">
+                                <i class="fas fa-braille"></i>
+                                <span>数据结构</span>
+                            </div>
+                            <h4>预测考点</h4>
+                            <ul class="prediction-list">
+                                <li><i class="fas fa-check-circle"></i> 二叉树遍历</li>
+                                <li><i class="fas fa-check-circle"></i> 图的最短路径</li>
+                                <li><i class="fas fa-check-circle"></i> 排序算法复杂度</li>
+                                <li><i class="fas fa-check-circle"></i> 哈希表冲突处理</li>
+                            </ul>
+                            <div class="prediction-confidence">
+                                <span>预测准确率</span>
+                                <div class="confidence-bar">
+                                    <div class="confidence-fill" style="width: 92%"></div>
+                                </div>
+                                <span class="confidence-value">92%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="page-container" data-page="courses">
+                    <div class="page-header">
+                        <h2>我的课程</h2>
+                        <button class="primary-btn"><i class="fas fa-plus"></i> 添加课程</button>
+                    </div>
+                    <div class="courses-list">
+                        <div class="course-item">
+                            <div class="course-icon blue">
+                                <i class="fas fa-calculator"></i>
+                            </div>
+                            <div class="course-details">
+                                <h3>高等数学</h3>
+                                <div class="course-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 68%"></div>
+                                    </div>
+                                    <span>68%</span>
+                                </div>
+                                <p>已学习 45/66 课时 · 上次学习: 今天 14:30</p>
+                            </div>
+                            <button class="course-btn">继续学习</button>
+                        </div>
+                        <div class="course-item">
+                            <div class="course-icon green">
+                                <i class="fas fa-atom"></i>
+                            </div>
+                            <div class="course-details">
+                                <h3>大学物理</h3>
+                                <div class="course-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 45%"></div>
+                                    </div>
+                                    <span>45%</span>
+                                </div>
+                                <p>已学习 32/72 课时 · 上次学习: 昨天 19:20</p>
+                            </div>
+                            <button class="course-btn">继续学习</button>
+                        </div>
+                        <div class="course-item">
+                            <div class="course-icon purple">
+                                <i class="fas fa-braille"></i>
+                            </div>
+                            <div class="course-details">
+                                <h3>数据结构</h3>
+                                <div class="course-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 80%"></div>
+                                    </div>
+                                    <span>80%</span>
+                                </div>
+                                <p>已学习 48/60 课时 · 上次学习: 今天 10:15</p>
+                            </div>
+                            <button class="course-btn">继续学习</button>
+                        </div>
+                        <div class="course-item">
+                            <div class="course-icon orange">
+                                <i class="fas fa-box"></i>
+                            </div>
+                            <div class="course-details">
+                                <h3>线性代数</h3>
+                                <div class="course-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 30%"></div>
+                                    </div>
+                                    <span>30%</span>
+                                </div>
+                                <p>已学习 18/60 课时 · 上次学习: 前天 21:45</p>
+                            </div>
+                            <button class="course-btn">继续学习</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="page-container" data-page="favorites">
+                    <div class="page-header">
+                        <h2>收藏夹</h2>
+                    </div>
+                    <div class="favorites-grid">
+                        <div class="favorite-item">
+                            <div class="favorite-type video">
+                                <i class="fas fa-video"></i>
+                            </div>
+                            <div class="favorite-info">
+                                <h4>高等数学 - 洛必达法则讲解</h4>
+                                <p>视频课程 · 15:32 · 收藏于 2024-01-10</p>
+                            </div>
+                            <button class="play-btn"><i class="fas fa-play"></i></button>
+                        </div>
+                        <div class="favorite-item">
+                            <div class="favorite-type doc">
+                                <i class="fas fa-file-alt"></i>
+                            </div>
+                            <div class="favorite-info">
+                                <h4>大学物理公式速查表</h4>
+                                <p>文档资料 · 收藏于 2024-01-12</p>
+                            </div>
+                            <button class="play-btn"><i class="fas fa-eye"></i></button>
+                        </div>
+                        <div class="favorite-item">
+                            <div class="favorite-type question">
+                                <i class="fas fa-question-circle"></i>
+                            </div>
+                            <div class="favorite-info">
+                                <h4>关于矩阵秩的理解</h4>
+                                <p>问答讨论 · 收藏于 2024-01-14</p>
+                            </div>
+                            <button class="play-btn"><i class="fas fa-eye"></i></button>
+                        </div>
+                        <div class="favorite-item">
+                            <div class="favorite-type video">
+                                <i class="fas fa-video"></i>
+                            </div>
+                            <div class="favorite-info">
+                                <h4>数据结构 - 红黑树实现</h4>
+                                <p>视频课程 · 28:15 · 收藏于 2024-01-15</p>
+                            </div>
+                            <button class="play-btn"><i class="fas fa-play"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="page-container" data-page="history">
+                    <div class="page-header">
+                        <h2>历史记录</h2>
+                    </div>
+                    <div class="history-list">
+                        <div class="history-item">
+                            <div class="history-date">今天</div>
+                            <div class="history-content">
+                                <div class="history-icon">
+                                    <i class="fas fa-book-open"></i>
+                                </div>
+                                <div class="history-info">
+                                    <h4>学习高等数学 - 导数及其应用</h4>
+                                    <p>学习时长: 45分钟</p>
+                                </div>
+                                <button class="action-btn"><i class="fas fa-redo"></i></button>
+                            </div>
+                        </div>
+                        <div class="history-item">
+                            <div class="history-date">今天</div>
+                            <div class="history-content">
+                                <div class="history-icon math">
+                                    <i class="fas fa-comments"></i>
+                                </div>
+                                <div class="history-info">
+                                    <h4>AI答疑 - 关于极限的问题</h4>
+                                    <p>问了3个问题，获得详细解答</p>
+                                </div>
+                                <button class="action-btn"><i class="fas fa-eye"></i></button>
+                            </div>
+                        </div>
+                        <div class="history-item">
+                            <div class="history-date">昨天</div>
+                            <div class="history-content">
+                                <div class="history-icon physics">
+                                    <i class="fas fa-book-open"></i>
+                                </div>
+                                <div class="history-info">
+                                    <h4>学习大学物理 - 力学基础</h4>
+                                    <p>学习时长: 60分钟</p>
+                                </div>
+                                <button class="action-btn"><i class="fas fa-redo"></i></button>
+                            </div>
+                        </div>
+                        <div class="history-item">
+                            <div class="history-date">昨天</div>
+                            <div class="history-content">
+                                <div class="history-icon cs">
+                                    <i class="fas fa-tasks"></i>
+                                </div>
+                                <div class="history-info">
+                                    <h4>完成数据结构章节测验</h4>
+                                    <p>得分: 85分 · 用时: 30分钟</p>
+                                </div>
+                                <button class="action-btn"><i class="fas fa-chart-bar"></i></button>
+                            </div>
+                        </div>
+                        <div class="history-item">
+                            <div class="history-date">1月14日</div>
+                            <div class="history-content">
+                                <div class="history-icon">
+                                    <i class="fas fa-file-pdf"></i>
+                                </div>
+                                <div class="history-info">
+                                    <h4>查阅线性代数资料</h4>
+                                    <p>高数重点公式汇总.pdf</p>
+                                </div>
+                                <button class="action-btn"><i class="fas fa-eye"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="page-container" data-page="settings">
+                    <div class="page-header">
+                        <h2>设置</h2>
+                    </div>
+                    <div class="settings-sections">
+                        <div class="settings-card">
+                            <h3><i class="fas fa-user"></i> 个人信息</h3>
+                            <div class="settings-item">
+                                <label>用户名</label>
+                                <input type="text" value="学生用户" disabled>
+                            </div>
+                            <div class="settings-item">
+                                <label>邮箱</label>
+                                <input type="email" value="student@example.com" disabled>
+                            </div>
+                            <div class="settings-item">
+                                <label>年级</label>
+                                <select disabled>
+                                    <option>大一</option>
+                                    <option selected>大二</option>
+                                    <option>大三</option>
+                                    <option>大四</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="settings-card">
+                            <h3><i class="fas fa-bell"></i> 通知设置</h3>
+                            <div class="settings-item toggle">
+                                <label>学习提醒</label>
+                                <input type="checkbox" checked>
+                            </div>
+                            <div class="settings-item toggle">
+                                <label>作业截止提醒</label>
+                                <input type="checkbox" checked>
+                            </div>
+                            <div class="settings-item toggle">
+                                <label>成绩更新通知</label>
+                                <input type="checkbox">
+                            </div>
+                        </div>
+                        <div class="settings-card">
+                            <h3><i class="fas fa-robot"></i> AI助手设置</h3>
+                            <div class="settings-item">
+                                <label>AI回复详细程度</label>
+                                <select>
+                                    <option>简洁</option>
+                                    <option selected>一般</option>
+                                    <option>详细</option>
+                                </select>
+                            </div>
+                            <div class="settings-item toggle">
+                                <label>显示思考过程</label>
+                                <input type="checkbox">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const navItems = document.querySelectorAll('.nav-item');
+            const pages = document.querySelectorAll('.page-container');
+            
+            navItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetPage = this.getAttribute('data-page');
+                    
+                    navItems.forEach(i => i.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    pages.forEach(page => {
+                        page.style.display = 'none';
+                        if (page.getAttribute('data-page') === targetPage) {
+                            page.style.display = 'block';
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+
+    <div class="modal-overlay" id="loginModal">
+        <div class="login-modal-container">
+            <div class="login-modal-header">
+                <h2 id="loginModalTitle">登录</h2>
+                <button class="modal-close" onclick="closeLoginModal()">&times;</button>
+            </div>
+            <div class="login-modal-body">
+                <div class="form-group">
+                    <label>用户名</label>
+                    <input type="text" id="loginUsername" placeholder="请输入用户名">
+                </div>
+                <div class="form-group">
+                    <label>密码</label>
+                    <input type="password" id="loginPassword" placeholder="请输入密码">
+                </div>
+                <button class="login-submit-btn" onclick="handleLogin()">登录</button>
+                <div class="login-options">
+                    <a href="#" onclick="showRegister(); return false;">没有账号？立即注册</a>
+                    <span class="separator">|</span>
+                    <a href="#" onclick="demoLogin(); return false;">游客体验</a>
+                </div>
+            </div>
+        </div>
+        <div class="register-modal-container" id="registerModal" style="display: none;">
+            <div class="login-modal-header">
+                <h2>注册</h2>
+                <button class="modal-close" onclick="closeLoginModal()">&times;</button>
+            </div>
+            <div class="login-modal-body">
+                <div class="form-group">
+                    <label>用户名</label>
+                    <input type="text" id="regUsername" placeholder="请输入用户名">
+                </div>
+                <div class="form-group">
+                    <label>密码</label>
+                    <input type="password" id="regPassword" placeholder="请输入密码（至少6位）">
+                </div>
+                <div class="form-group">
+                    <label>确认密码</label>
+                    <input type="password" id="regConfirmPassword" placeholder="请再次输入密码">
+                </div>
+                <button class="login-submit-btn" onclick="handleRegister()">注册</button>
+                <div class="login-options">
+                    <a href="#" onclick="showLogin(); return false;">已有账号？立即登录</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="vipModal">
+        <div class="vip-modal-container">
+            <div class="vip-modal-header">
+                <div class="vip-badge">
+                    <i class="fas fa-crown"></i>
+                </div>
+                <h2>开通会员</h2>
+                <p>解锁全部高级功能，学习效率提升100%</p>
+                <button class="modal-close" onclick="closeVipModal()">&times;</button>
+            </div>
+            <div class="vip-modal-body">
+                <div class="vip-price">
+                    <span class="price-label">限时特惠</span>
+                    <div class="price-value">
+                        <span class="currency">¥</span>
+                        <span class="amount">0.99</span>
+                        <span class="period">/月</span>
+                    </div>
+                    <p class="original-price">原价 ¥29.9/月</p>
+                </div>
+                <div class="vip-features">
+                    <div class="vip-feature-item">
+                        <i class="fas fa-check"></i>
+                        <span>无限次AI问答</span>
+                    </div>
+                    <div class="vip-feature-item">
+                        <i class="fas fa-check"></i>
+                        <span>专属学习计划定制</span>
+                    </div>
+                    <div class="vip-feature-item">
+                        <i class="fas fa-check"></i>
+                        <span>智能错题本分析</span>
+                    </div>
+                    <div class="vip-feature-item">
+                        <i class="fas fa-check"></i>
+                        <span>优先客服支持</span>
+                    </div>
+                    <div class="vip-feature-item">
+                        <i class="fas fa-check"></i>
+                        <span>无广告干扰</span>
+                    </div>
+                </div>
+                <button class="vip-pay-btn" onclick="handleVipPayment()">
+                    <i class="fas fa-gem"></i>
+                    立即开通会员
+                </button>
+                <p class="vip-note">开通即表示同意<span>《会员服务协议》</span></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="profileModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>个人资料</h3>
+                <button class="modal-close" onclick="closeProfileModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="profile-avatar">
+                    <img id="profileAvatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=1" alt="头像">
+                    <button class="change-avatar-btn" onclick="changeAvatar()"><i class="fas fa-camera"></i></button>
+                </div>
+                <div class="profile-info">
+                    <div class="profile-item">
+                        <label>用户名</label>
+                        <input type="text" id="profileUsername" disabled>
+                    </div>
+                    <div class="profile-item">
+                        <label>注册时间</label>
+                        <input type="text" id="profileRegTime" disabled>
+                    </div>
+                    <div class="profile-item">
+                        <label>学习天数</label>
+                        <input type="text" id="profileStudyDays" disabled>
+                    </div>
+                    <div class="profile-item">
+                        <label>累计学习时长</label>
+                        <input type="text" id="profileStudyTime" disabled>
+                    </div>
+                    <div class="profile-item" id="vipStatusItem" style="display: none;">
+                        <label>会员状态</label>
+                        <input type="text" id="profileVipStatus" disabled>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // 内联页面切换（确保不受缓存影响）
+        (function() {
+            document.addEventListener('DOMContentLoaded', function() {
+                const navItems = document.querySelectorAll('.nav-item');
+                const pages = document.querySelectorAll('.page-container');
+                
+                navItems.forEach(function(item) {
+                    item.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        var targetPage = this.getAttribute('data-page');
+                        
+                        navItems.forEach(function(i) { i.classList.remove('active'); });
+                        this.classList.add('active');
+                        
+                        pages.forEach(function(page) {
+                            page.classList.remove('active');
+                            if (page.getAttribute('data-page') === targetPage) {
+                                page.classList.add('active');
+                            }
+                        });
+                    });
+                });
+            });
+        })();
+    </script>
+    <script src="script.js?v=20260508"></script>
+</body>
+</html>
